@@ -121,6 +121,16 @@
             @if (session('galat'))
                 <x-pesan jenis="bahaya">{{ session('galat') }}</x-pesan>
             @endif
+            @foreach (\App\Support\Banner::untuk($user) as $banner)
+                <x-pesan :jenis="$banner['jenis']" class="items-center flex-wrap">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="flex-1 min-w-60">{!! $banner['pesan'] !!}</span>
+                        @if ($banner['tombol'] ?? null)
+                            <a href="{{ $banner['url'] }}" class="btn-garis btn-sm">{{ $banner['tombol'] }}</a>
+                        @endif
+                    </div>
+                </x-pesan>
+            @endforeach
             @yield('isi')
         </main>
     </div>
