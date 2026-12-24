@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../config/menu.php';
+
+/* Palet warna dari rancangan antarmuka */
+@theme {
+    --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-hijau-tua: #14532D;
+    --color-primer: #166534;
+    --color-aksen: #86EFAC;
+    --color-latar: #F0FDF4;
+    --color-teks: #1F2937;
+    --color-teks-2: #6B7280;
+    --color-garis: #E5E7EB;
+}
+
+@layer base {
+    body { @apply bg-latar text-teks font-sans antialiased; }
+    [x-cloak] { display: none !important; }
+}
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 h-10 text-sm font-semibold transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
+@utility btn-sm { @apply h-8 px-3 text-[13px]; }
+@utility btn-primer { @apply btn bg-primer text-white hover:bg-hijau-tua; }
+@utility btn-garis { @apply btn border border-primer text-primer bg-white hover:bg-latar; }
+@utility btn-hantu { @apply btn border border-garis text-teks bg-white hover:border-primer hover:text-primer; }
+@utility btn-bahaya { @apply btn border border-red-200 text-red-700 bg-white hover:bg-red-50; }
+@utility kartu { @apply bg-white border border-garis rounded-xl p-5; }
+@utility kartu-judul { @apply text-[15px] font-bold text-teks; }
+@utility label { @apply block text-[13px] font-semibold text-teks mb-1.5; }
+@utility input { @apply w-full h-10 rounded-lg border border-garis bg-white px-3 text-sm text-teks placeholder:text-teks-2 focus:border-primer focus:ring-2 focus:ring-aksen/60 focus:outline-none transition; }
+@utility textarea { @apply input h-auto min-h-28 py-2.5; }
+@utility petunjuk { @apply mt-1 text-xs text-teks-2; }
+@utility galat { @apply mt-1 text-xs text-red-700; }
+@utility lencana { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap; }
+@utility lencana-ok { @apply lencana bg-green-100 text-green-800; }
+@utility lencana-peringatan { @apply lencana bg-amber-100 text-amber-800; }
+@utility lencana-bahaya { @apply lencana bg-red-100 text-red-700; }
+@utility lencana-info { @apply lencana bg-sky-100 text-sky-800; }
+@utility lencana-netral { @apply lencana bg-gray-100 text-gray-600; }
+@utility tabel-bungkus { @apply bg-white border border-garis rounded-xl overflow-x-auto; }
+@utility tabel { @apply w-full min-w-[680px] text-sm; 
+    & th { @apply text-left text-[11.5px] font-semibold uppercase tracking-wide text-teks-2 bg-gray-50 px-4 py-3 border-b border-garis; }
+    & td { @apply px-4 py-3 border-b border-garis align-middle; }
+    & tr:last-child td { @apply border-b-0; }
+    & tbody tr { @apply hover:bg-latar/60 transition-colors; }
+}
+@utility tautan { @apply text-primer font-semibold hover:underline; }
+@utility stat { @apply kartu flex flex-col gap-1 hover:border-primer transition-colors; }
